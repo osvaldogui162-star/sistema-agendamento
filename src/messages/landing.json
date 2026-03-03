@@ -1,0 +1,57 @@
+{
+  "pt-PT": {
+    "nav": {
+      "features": "Funcionalidades",
+      "howItWorks": "Como funciona",
+      "pricing": "Preços",
+      "testimonials": "Testemunhos"
+    },
+    "hero": {
+      "tagline": "Plataforma SAAS · Gestão completa",
+      "title": "A plataforma que {transform} a gestão da tua barbearia.",
+      "transform": "transforma",
+      "description": "Agenda inteligente, gestão de equipa, relatórios em tempo real e muito mais. Tudo numa única plataforma pensada para barbearias modernas.",
+      "cta": "Criar conta grátis",
+      "login": "Entrar",
+      "signup": "Criar conta"
+    },
+    "subtitle": "Gestão para barbearias · SAAS"
+  },
+  "en-US": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "pricing": "Pricing",
+      "testimonials": "Testimonials"
+    },
+    "hero": {
+      "tagline": "SAAS Platform · Complete Management",
+      "title": "The platform that {transform} your barbershop management.",
+      "transform": "transforms",
+      "description": "Smart scheduling, team management, real-time reports and much more. Everything in a single platform designed for modern barbershops.",
+      "cta": "Create free account",
+      "login": "Login",
+      "signup": "Sign up"
+    },
+    "subtitle": "Management for barbershops · SAAS"
+  },
+  "fr-FR": {
+    "nav": {
+      "features": "Fonctionnalités",
+      "howItWorks": "Comment ça marche",
+      "pricing": "Tarifs",
+      "testimonials": "Témoignages"
+    },
+    "hero": {
+      "tagline": "Plateforme SAAS · Gestion complète",
+      "title": "La plateforme qui {transform} la gestion de votre salon de coiffure.",
+      "transform": "transforme",
+      "description": "Planification intelligente, gestion d'équipe, rapports en temps réel et bien plus encore. Tout dans une seule plateforme conçue pour les salons de coiffure modernes.",
+      "cta": "Créer un compte gratuit",
+      "login": "Se connecter",
+      "signup": "Créer un compte"
+    },
+    "subtitle": "Gestion pour salons de coiffure · SAAS"
+  }
+}
+

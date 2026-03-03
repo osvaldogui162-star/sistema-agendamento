@@ -1,0 +1,102 @@
+---
+alwaysApply: true
+description: "Regras de front-end para o sistema de agendamento (Next.js 16 + React 19 + Tailwind 4)"
+---
+
+## Stack base
+
+- **Framework**: Next.js 16 (App Router, `src/app`)
+- **Linguagem**: React 19 com componentes funcionais e hooks
+- **Estilos**: Tailwind CSS v4 (`@import "tailwindcss"`) + tokens em `globals.css`
+- **Componentes de UI**: componentes em `src/components/ui`, seguindo padrão do `button.tsx`
+
+## Princípios gerais de UI/UX
+
+- **Identidade visual**: fundo escuro (`bg-zinc-950`/`bg-zinc-900`), tipografia clara, destaque em **âmbar/dourado** (`amber-300/400`) para elementos de ação.
+- **Layout**: usar **grid/flex responsivo** com `max-w-6xl` ou `max-w-7xl` centralizado e `px-6 lg:px-10` como espaçamento horizontal padrão.
+- **Ritmo vertical**: manter espaçamentos múltiplos de 2 (`gap-4`, `gap-6`, `py-8`, `py-12`) para consistência.
+- **Componentização**: qualquer bloco reutilizável (cards, secções, headers, hero, etc.) deve ser extraído para `src/components/...` quando usado em mais de uma página.
+- **Acessibilidade**:
+  - Usar `aria-` attributes e `alt` descritivo em todas as imagens.
+  - Garantir contraste adequado (texto claro em fundo escuro).
+  - Botões com `focus-visible` nativo do `button.tsx` e sem remover outlines úteis.
+
+## Padrões de layout
+
+- **Página de marketing (landing)**:
+  - Estrutura geral: `header` compacto, `main` com hero a 2 colunas (texto + visual), secções inferiores (serviços, preços, galeria, contactos).
+  - Largura: `mx-auto max-w-6xl` ou `max-w-7xl`, nunca full-width sem contenção.
+  - Responsividade:
+    - Mobile: colunas empilhadas (`flex-col`), texto primeiro, imagem/slideshow depois.
+    - Desktop: `lg:flex-row` com proporção aproximada **60% texto / 40% imagem**.
+
+- **Cards**:
+  - Usar `rounded-2xl` ou `rounded-3xl` em elementos de destaque.
+  - Fundo com opacidade em cima de imagens: `bg-zinc-900/80` ou `bg-zinc-950/80` + `backdrop-blur`.
+  - Bordas sutis: `border border-zinc-800/80` quando o card estiver isolado em fundo escuro.
+
+## Tipografia e texto
+
+- **Títulos principais** (`h1` em landing):
+  - Classes base recomendadas: `text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight`.
+  - Palavras de destaque com `text-amber-300`.
+- **Subtítulos / labels**:
+  - Usar `text-xs` ou `text-[11px]` com `uppercase` e `tracking-[0.2em]` para criar hierarquia visual.
+- **Texto corrido**:
+  - `text-sm sm:text-base leading-relaxed text-zinc-400` para parágrafos.
+- **Idioma**:
+  - Conteúdo de marketing em **português de Portugal** (vocabulário e conjugação PT-PT).
+
+## Botões e CTAs
+
+- **Componente padrão**: usar sempre `Button` de `@/components/ui/button` para ações clicáveis principais.
+- **Primário (destaque)**:
+  - Variantes: `variant="default"` com classes adicionais conforme necessário.
+  - Exemplo de estilo: `rounded-full bg-amber-400 text-zinc-950 text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_18px_40px_rgba(250,204,21,0.4)] hover:bg-amber-300`.
+- **Secundário**:
+  - Usar `variant="outline"` com `border-zinc-700/80` e hover para `border-amber-400 text-amber-300`.
+- **Links simples**:
+  - Usar `variant="link"` apenas quando o CTA for claramente um link de navegação.
+
+## Imagens e media
+
+- **Componente**: usar sempre `next/image` (`Image`) para otimização.
+- **Slideshow / hero visual**:
+  - Container com `relative`, `overflow-hidden`, `rounded-3xl` e `shadow` pronunciada para dar profundidade.
+  - Imagens em full bleed com `fill` + `className="object-cover"`.
+  - Sobreposições (cartões, legendas) com `absolute` + `backdrop-blur` e fundos escuros translúcidos.
+
+## Animações e interações
+
+- **Biblioteca**: `tw-animate-css` + classes utilitárias de transição do Tailwind.
+- **Transições padrão**:
+  - Usar `transition-all duration-300 ease-out` em hovers de botões e links.
+  - Para fades/entradas do slideshow, usar `transition-opacity duration-[1500ms] ease-out`.
+- **Slideshow**:
+  - Auto-play entre 4–8 segundos.
+  - Transição por `opacity` (fade suave) em vez de translates bruscos.
+  - Indicadores visuais (dots/barras) alinhados ao design da landing (`amber-400` para ativo, `zinc-500/60` para inativos).
+
+## Organização de código
+
+- **Ficheiros de página** (`src/app/.../page.tsx`):
+  - Manter apenas estrutura de alto nível e composição de componentes.
+  - Lógica de UI mais densa (slideshow, cards complexos, secções) deve viver em `src/components/...`.
+- **Componentes**:
+  - Nomear com PascalCase (`HeroSlideshow`, `ServicesSection`, `PricingSection`).
+  - Export default apenas para componentes principais por ficheiro.
+
+## Boas práticas de React
+
+- **Hooks**:
+  - `useEffect` apenas em componentes com `"use client"`.
+  - Limpar sempre timers/intervalos retornando função de cleanup.
+- **Estado**:
+  - Manter estado local simples (por ex. índice de slide) próximo do componente que o usa.
+  - Evitar estado global até ser claramente necessário (ex.: autenticação, carrinho, etc.).
+
+## Navegação e âncoras
+
+- Secções principais da landing (`Serviços`, `Preços`, `Galeria`, `Contactos`) devem ter `id` correspondente (`id="servicos"`, etc.) para o `header` poder usar âncoras (`href="#servicos"`).
+- Em futuras páginas internas, usar componentes do Next (`Link`) para navegação entre rotas.
+
